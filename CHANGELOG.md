@@ -8,6 +8,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **AI Persona Selection System** (2026-02-16, v1.0.0)
+  - Comprehensive AI Persona Selection Guide with decision trees (`docs/guides/AI_PERSONA_SELECTION_GUIDE.md`, 29,270 chars)
+  - Persona Quick Reference Card for rapid lookup (`docs/reference/PERSONA_QUICK_REFERENCE.md`, 10,135 chars)
+  - Persona selection quick reference section in AI Helpers Reference (v6.3.1)
+  - Persona selection decision logic in `.github/copilot-instructions.md` for AI-assisted selection
+  - Complete documentation for all 16 AI personas across 6 categories (Documentation, Testing, Front-End, Quality, Configuration, Debugging, Utility)
+  - Decision tree flowcharts in both Mermaid and ASCII formats for accessibility
+  - Persona comparison matrices by category (Documentation, Testing, Front-End)
+  - Common scenario recommendations with step-by-step workflows
+  - Anti-patterns section to prevent common persona selection mistakes (e.g., using test_strategy to write E2E tests)
+  - FAQ section addressing common persona selection questions
+  - **Purpose**: Solves confusion about which AI persona to use for different tasks, especially between similar personas
+  - **Key benefit**: Reduces persona selection time from guessing to < 2 minutes with clear decision paths
+
+- **Metrics Tracking Schema** (2026-02-16, v1.0.0)
+  - Comprehensive metrics schema definition (`config/metrics_schema.yaml`, 14,964 chars)
+  - **4 metric tracking categories**:
+    1. **Persona Usage Tracking**: Which personas are used, when, why, and with what effectiveness
+    2. **Documentation Generation Tracking**: Necessity-first evaluation outcomes (PASS/FAIL), files created/updated/skipped
+    3. **E2E Test Coverage Tracking**: Test suite growth, browser coverage, visual tests, accessibility tests, flaky test rate
+    4. **General Workflow Tracking**: Overall workflow duration, steps executed, personas used, success/failure
+  - JSONL format specification (JSON Lines - one record per line) for efficient streaming and appending
+  - Complete field definitions with types, examples, and descriptions for each metric category
+  - Metrics configuration section added to `.workflow-config.yaml.template`
+  - **5 new configuration placeholders**: `METRICS_ENABLED`, `METRICS_PERSONA_ENABLED`, `METRICS_DOC_ENABLED`, `METRICS_E2E_ENABLED`, `METRICS_WORKFLOW_ENABLED`
+  - Complete metrics documentation in `docs/api/CONFIG_REFERENCE.md` (v1.1.0 → v1.2.0)
+  - Metrics placeholders documentation in `docs/api/PLACEHOLDER_REFERENCE.md` (v1.0.0 → v1.1.0)
+  - Retention and reporting configuration options (keep_days, auto_archive, report frequency/format)
+  - **Purpose**: Enables measurement of recent AI persona enhancements (necessity-first evaluation, E2E test engineer)
+  - **Key benefit**: Tracks effectiveness of technical_writer necessity-first evaluation (v6.2.2) and e2e_test_engineer improvements (v6.3.1)
+
+### Changed
+- **Updated Documentation** (2026-02-16)
+  - `docs/api/AI_HELPERS_REFERENCE.md`: v6.2.2 → v6.3.1
+    - Added "Persona Selection Quick Reference" section with task-based lookup table
+    - Updated TOC with categorized personas (6 categories)
+    - Added "Common Confusions Clarified" table
+    - Reorganized persona listings by category for easier navigation
+    - Updated persona count: 12 → 16 personas
+  - `docs/api/CONFIG_REFERENCE.md`: v1.1.0 → v1.2.0
+    - Added complete `metrics` section documentation (~260 lines)
+    - Updated Configuration Structure diagram to include metrics
+    - Updated Table of Contents with metrics section link
+    - Added complete metrics configuration example
+  - `docs/api/PLACEHOLDER_REFERENCE.md`: v1.0.0 → v1.1.0
+    - Added "Metrics Configuration" section with 5 new placeholders
+    - Detailed documentation for each metrics placeholder
+    - Examples and valid values for all metrics placeholders
+  - `.github/copilot-instructions.md`
+    - Enhanced "When Helping with AI Personas" section
+    - Added persona selection resources links (Selection Guide, Quick Reference, API Reference)
+    - Added internal decision tree logic for Copilot's persona recommendation
+    - Added comprehensive persona listings by category (Documentation, Testing, Front-End, Quality, Configuration, Debugging, Utility)
+    - Added anti-patterns guidance to prevent incorrect persona selection
+
+### Documentation
+- Enhanced persona differentiation documentation (especially for testing personas: test_strategy vs e2e_test_engineer vs step5_test_review)
+- Added clear separation of concerns: WHAT to test (test_strategy) vs HOW to test E2E (e2e_test_engineer) vs TEST QUALITY review (step5_test_review)
+- Documented necessity-first evaluation tracking for `technical_writer_prompt` (v6.2.2+)
+- Documented directory structure awareness tracking for `technical_writer_prompt` (v6.2.2+)
+- Added E2E test coverage tracking support for `e2e_test_engineer_prompt` (v6.3.1+)
+- Created comprehensive persona selection workflows for common scenarios (feature development, documentation sprint, test coverage improvement, code review)
+
 - **Directory Structure Awareness Enhancement** (2026-02-12, v6.2.1)
   - Enhanced `technical_writer_prompt` with **STEP 1.5: DIRECTORY STRUCTURE ANALYSIS**
   - **Purpose**: Prevents duplicate documentation file creation by checking subdirectories before creating new files

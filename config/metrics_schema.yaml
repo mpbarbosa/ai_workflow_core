@@ -1,0 +1,503 @@
+# Metrics Schema Configuration
+# Purpose: Define structure for tracking persona usage, documentation generation, and E2E test coverage
+# Version: 1.0.0
+# Last Updated: 2026-02-16
+#
+# This schema defines the structure for metrics tracked by the workflow automation system.
+# Projects using ai_workflow_core as a submodule can enable metrics tracking to measure:
+# - AI persona usage patterns
+# - Documentation generation effectiveness
+# - E2E test coverage improvements
+
+# =============================================================================
+# METRICS CATEGORIES
+# =============================================================================
+#
+# 1. Persona Usage Metrics: Track which personas are used, when, and why
+# 2. Documentation Generation Metrics: Track necessity-first evaluation outcomes
+# 3. E2E Test Coverage Metrics: Track E2E test suite growth and quality
+# 4. General Workflow Metrics: Track overall workflow performance
+
+# =============================================================================
+# PERSONA USAGE TRACKING SCHEMA
+# =============================================================================
+
+persona_usage:
+  description: "Tracks which AI personas are used during workflow execution"
+  output_file: ".ai_workflow/metrics/persona_usage.jsonl"
+  format: "JSONL (JSON Lines - one record per line)"
+  
+  record_structure:
+    timestamp:
+      type: "ISO 8601 datetime string"
+      example: "2026-02-16T02:30:45.123Z"
+      required: true
+      description: "When persona was invoked"
+    
+    persona_name:
+      type: "string"
+      example: "technical_writer_prompt"
+      required: true
+      description: "Name of persona used"
+      valid_values:
+        - "doc_analysis_prompt"
+        - "technical_writer_prompt"
+        - "requirements_engineer_prompt"
+        - "consistency_prompt"
+        - "test_strategy_prompt"
+        - "e2e_test_engineer_prompt"
+        - "step5_test_review_prompt"
+        - "ui_ux_designer_prompt"
+        - "front_end_developer_prompt"
+        - "quality_prompt"
+        - "configuration_specialist_prompt"
+        - "version_manager_prompt"
+        - "observer_pattern_debugger_prompt"
+        - "async_flow_debugger_prompt"
+        - "data_structure_debugger_prompt"
+        - "issue_extraction_prompt"
+        - "markdown_lint_prompt"
+    
+    step_name:
+      type: "string"
+      example: "step_02_documentation"
+      required: true
+      description: "Workflow step that invoked persona"
+    
+    selection_reasoning:
+      type: "string"
+      example: "Code changes detected → incremental doc updates needed"
+      required: false
+      description: "Why this persona was selected (for analysis)"
+    
+    task_description:
+      type: "string"
+      example: "Update API documentation after function refactoring"
+      required: false
+      description: "Brief description of task persona performed"
+    
+    success:
+      type: "boolean"
+      example: true
+      required: true
+      description: "Whether persona execution succeeded"
+    
+    duration_ms:
+      type: "integer"
+      example: 15420
+      required: false
+      description: "Execution time in milliseconds"
+    
+    tokens_used:
+      type: "integer"
+      example: 2847
+      required: false
+      description: "AI tokens consumed (if tracked)"
+    
+    project_context:
+      type: "object"
+      required: false
+      description: "Project-specific context"
+      fields:
+        project_name: "string"
+        project_type: "string"
+        project_kind: "string"
+        language: "string"
+  
+  example_record: |
+    {
+      "timestamp": "2026-02-16T02:30:45.123Z",
+      "persona_name": "technical_writer_prompt",
+      "step_name": "step_02_documentation",
+      "selection_reasoning": "No README exists → bootstrap documentation",
+      "task_description": "Create initial project documentation",
+      "success": true,
+      "duration_ms": 18250,
+      "tokens_used": 3420,
+      "project_context": {
+        "project_name": "my-api",
+        "project_type": "nodejs-api",
+        "project_kind": "nodejs_api",
+        "language": "javascript"
+      }
+    }
+
+# =============================================================================
+# DOCUMENTATION GENERATION TRACKING SCHEMA
+# =============================================================================
+
+documentation_generation:
+  description: "Tracks documentation generation patterns and necessity-first evaluation outcomes"
+  output_file: ".ai_workflow/metrics/doc_generation.jsonl"
+  format: "JSONL (JSON Lines - one record per line)"
+  
+  record_structure:
+    timestamp:
+      type: "ISO 8601 datetime string"
+      example: "2026-02-16T02:30:45.123Z"
+      required: true
+    
+    persona_used:
+      type: "string"
+      example: "technical_writer_prompt"
+      required: true
+      description: "Which documentation persona was used"
+      valid_values:
+        - "doc_analysis_prompt"
+        - "technical_writer_prompt"
+        - "requirements_engineer_prompt"
+        - "consistency_prompt"
+    
+    necessity_evaluation:
+      type: "object"
+      required: true
+      description: "Necessity-first evaluation outcome (for technical_writer_prompt v6.2.2+)"
+      fields:
+        performed:
+          type: "boolean"
+          description: "Whether necessity evaluation was performed"
+        
+        decision:
+          type: "string"
+          enum: ["PASS", "FAIL", "N/A"]
+          description: "PASS=docs needed, FAIL=docs not needed, N/A=not applicable"
+        
+        criteria_met:
+          type: "array"
+          description: "List of necessity criteria that were TRUE"
+          example: ["critical_gap_no_readme", "public_api_undocumented"]
+        
+        exit_at_step:
+          type: "string"
+          example: "STEP_1_NECESSITY_EVALUATION"
+          description: "Where in the process did execution exit (if early exit)"
+    
+    files_created:
+      type: "array"
+      example: ["docs/README.md", "docs/api/CONFIG_REFERENCE.md"]
+      required: true
+      description: "List of files created"
+    
+    files_updated:
+      type: "array"
+      example: ["docs/ARCHITECTURE.md"]
+      required: true
+      description: "List of files updated"
+    
+    files_skipped:
+      type: "array"
+      example: ["docs/FAQ.md"]
+      required: false
+      description: "List of files skipped (already adequate)"
+    
+    directory_structure_check:
+      type: "object"
+      required: false
+      description: "Directory structure awareness (technical_writer v6.2.2+)"
+      fields:
+        performed:
+          type: "boolean"
+          description: "Whether directory check was performed"
+        
+        duplicates_prevented:
+          type: "array"
+          description: "Files that would have been duplicates but were caught"
+          example: ["docs/USER_GUIDE.md (found existing docs/user/USER_GUIDE.md)"]
+    
+    total_lines_added:
+      type: "integer"
+      example: 425
+      required: false
+    
+    total_lines_modified:
+      type: "integer"
+      example: 67
+      required: false
+    
+    duration_ms:
+      type: "integer"
+      example: 22340
+      required: false
+  
+  example_record_docs_needed: |
+    {
+      "timestamp": "2026-02-16T02:30:45.123Z",
+      "persona_used": "technical_writer_prompt",
+      "necessity_evaluation": {
+        "performed": true,
+        "decision": "PASS",
+        "criteria_met": ["critical_gap_no_readme", "setup_impossible"],
+        "exit_at_step": null
+      },
+      "files_created": ["README.md", "docs/GETTING_STARTED.md"],
+      "files_updated": [],
+      "files_skipped": [],
+      "directory_structure_check": {
+        "performed": true,
+        "duplicates_prevented": []
+      },
+      "total_lines_added": 380,
+      "total_lines_modified": 0,
+      "duration_ms": 19250
+    }
+  
+  example_record_docs_not_needed: |
+    {
+      "timestamp": "2026-02-16T02:35:12.456Z",
+      "persona_used": "technical_writer_prompt",
+      "necessity_evaluation": {
+        "performed": true,
+        "decision": "FAIL",
+        "criteria_met": [],
+        "exit_at_step": "STEP_1_NECESSITY_EVALUATION"
+      },
+      "files_created": [],
+      "files_updated": [],
+      "files_skipped": ["README.md", "docs/API.md"],
+      "directory_structure_check": {
+        "performed": true,
+        "duplicates_prevented": []
+      },
+      "total_lines_added": 0,
+      "total_lines_modified": 0,
+      "duration_ms": 3420
+    }
+
+# =============================================================================
+# E2E TEST COVERAGE TRACKING SCHEMA
+# =============================================================================
+
+e2e_test_coverage:
+  description: "Tracks E2E test suite growth and quality improvements with e2e_test_engineer_prompt"
+  output_file: ".ai_workflow/metrics/e2e_coverage.jsonl"
+  format: "JSONL (JSON Lines - one record per line)"
+  
+  record_structure:
+    timestamp:
+      type: "ISO 8601 datetime string"
+      example: "2026-02-16T02:30:45.123Z"
+      required: true
+    
+    project_context:
+      type: "object"
+      required: true
+      fields:
+        project_name: "string"
+        project_type: "string"
+        project_kind: "string"
+        e2e_framework: "string"
+    
+    test_counts:
+      type: "object"
+      required: true
+      description: "Test suite size metrics"
+      fields:
+        total_e2e_tests:
+          type: "integer"
+          description: "Total number of E2E test files"
+        
+        user_journey_tests:
+          type: "integer"
+          description: "Tests covering complete user workflows"
+        
+        visual_regression_tests:
+          type: "integer"
+          description: "Visual/screenshot comparison tests"
+        
+        accessibility_tests:
+          type: "integer"
+          description: "Automated accessibility tests"
+        
+        performance_tests:
+          type: "integer"
+          description: "Performance/Core Web Vitals tests"
+    
+    browser_coverage:
+      type: "object"
+      required: false
+      description: "Cross-browser test coverage"
+      fields:
+        chrome: "boolean"
+        firefox: "boolean"
+        safari: "boolean"
+        edge: "boolean"
+        mobile_chrome: "boolean"
+        mobile_safari: "boolean"
+    
+    test_execution:
+      type: "object"
+      required: false
+      description: "Test execution metrics"
+      fields:
+        total_tests_run:
+          type: "integer"
+          description: "Number of tests executed"
+        
+        passed:
+          type: "integer"
+        
+        failed:
+          type: "integer"
+        
+        skipped:
+          type: "integer"
+        
+        flaky:
+          type: "integer"
+          description: "Tests that pass/fail inconsistently"
+        
+        duration_ms:
+          type: "integer"
+          description: "Total test suite execution time"
+    
+    coverage_metrics:
+      type: "object"
+      required: false
+      description: "Coverage quality metrics"
+      fields:
+        pages_covered:
+          type: "integer"
+          description: "Number of pages/routes with E2E tests"
+        
+        critical_paths_covered:
+          type: "integer"
+          description: "Number of critical user paths tested"
+        
+        core_web_vitals_passing:
+          type: "boolean"
+          description: "Whether Core Web Vitals tests are passing"
+        
+        accessibility_score:
+          type: "number"
+          example: 0.95
+          description: "Automated accessibility score (0-1)"
+    
+    changes_detected:
+      type: "object"
+      required: false
+      description: "Changes since last measurement"
+      fields:
+        new_tests_added:
+          type: "integer"
+        
+        tests_removed:
+          type: "integer"
+        
+        flaky_tests_fixed:
+          type: "integer"
+  
+  example_record: |
+    {
+      "timestamp": "2026-02-16T02:30:45.123Z",
+      "project_context": {
+        "project_name": "e-commerce-app",
+        "project_type": "react-spa",
+        "project_kind": "react_spa",
+        "e2e_framework": "playwright"
+      },
+      "test_counts": {
+        "total_e2e_tests": 27,
+        "user_journey_tests": 12,
+        "visual_regression_tests": 8,
+        "accessibility_tests": 5,
+        "performance_tests": 2
+      },
+      "browser_coverage": {
+        "chrome": true,
+        "firefox": true,
+        "safari": true,
+        "edge": false,
+        "mobile_chrome": true,
+        "mobile_safari": false
+      },
+      "test_execution": {
+        "total_tests_run": 27,
+        "passed": 25,
+        "failed": 1,
+        "skipped": 1,
+        "flaky": 2,
+        "duration_ms": 145320
+      },
+      "coverage_metrics": {
+        "pages_covered": 14,
+        "critical_paths_covered": 6,
+        "core_web_vitals_passing": true,
+        "accessibility_score": 0.92
+      },
+      "changes_detected": {
+        "new_tests_added": 3,
+        "tests_removed": 0,
+        "flaky_tests_fixed": 1
+      }
+    }
+
+# =============================================================================
+# GENERAL WORKFLOW METRICS SCHEMA
+# =============================================================================
+
+workflow_metrics:
+  description: "General workflow execution metrics"
+  output_file: ".ai_workflow/metrics/workflow_metrics.jsonl"
+  format: "JSONL (JSON Lines - one record per line)"
+  
+  record_structure:
+    timestamp:
+      type: "ISO 8601 datetime string"
+      example: "2026-02-16T02:30:45.123Z"
+      required: true
+    
+    workflow_name:
+      type: "string"
+      example: "tests_docs_workflow"
+      required: true
+    
+    total_duration_ms:
+      type: "integer"
+      example: 245830
+      required: true
+    
+    steps_executed:
+      type: "array"
+      example: ["step_00_analysis", "step_01_tests", "step_02_documentation"]
+      required: true
+    
+    personas_used:
+      type: "array"
+      description: "List of personas invoked in this workflow run"
+      example: ["test_strategy_prompt", "technical_writer_prompt"]
+      required: true
+    
+    success:
+      type: "boolean"
+      example: true
+      required: true
+    
+    metrics_enabled:
+      type: "boolean"
+      example: true
+      required: true
+      description: "Whether metrics tracking was enabled for this run"
+
+# =============================================================================
+# METADATA
+# =============================================================================
+
+metadata:
+  schema_version: "1.0.0"
+  last_updated: "2026-02-16"
+  maintained_by: "AI Workflow Core Team"
+  
+  related_docs:
+    - "docs/api/CONFIG_REFERENCE.md"
+    - "docs/api/AI_HELPERS_REFERENCE.md"
+    - "docs/guides/AI_PERSONA_SELECTION_GUIDE.md"
+  
+  changelog:
+    - version: "1.0.0"
+      date: "2026-02-16"
+      changes:
+        - "Initial metrics schema definition"
+        - "Persona usage tracking structure"
+        - "Documentation generation metrics"
+        - "E2E test coverage metrics"
+        - "General workflow metrics"

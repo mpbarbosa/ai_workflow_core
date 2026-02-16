@@ -546,25 +546,78 @@ When updating documentation:
 
 ### When Helping with AI Personas
 
-The repository includes 16 AI personas in `config/ai_helpers.yaml` (v6.3.0):
+**📘 Persona Selection Resources**:
+- **[AI Persona Selection Guide](../docs/guides/AI_PERSONA_SELECTION_GUIDE.md)**: Complete decision trees, use cases, and recommendations
+- **[Persona Quick Reference Card](../docs/reference/PERSONA_QUICK_REFERENCE.md)**: One-page cheat sheet
+- **[AI Helpers Reference](../docs/api/AI_HELPERS_REFERENCE.md)**: Technical reference with quick lookup table
+
+The repository includes 16 AI personas in `config/ai_helpers.yaml` (v6.3.1):
+
+**How to Choose the Right Persona**:
+1. **Identify task type**: Documentation? Testing? Front-End? Quality? Configuration? Debugging?
+2. **Consult decision tree** in the Selection Guide
+3. **Verify differentiation**: Many tasks confuse similar personas (see anti-patterns below)
+
+**Quick Persona Selection Logic** (for Copilot's internal use):
+
+```
+IF task involves documentation:
+  IF incremental updates based on code changes → doc_analysis_prompt
+  IF from scratch or major gaps → technical_writer_prompt
+  IF defining requirements (pre-code) → requirements_engineer_prompt
+  IF quality audit → consistency_prompt
+
+IF task involves testing:
+  IF identifying WHAT to test (coverage gaps) → test_strategy_prompt
+  IF implementing HOW to test E2E (Playwright/Cypress) → e2e_test_engineer_prompt
+  IF reviewing test code quality → step5_test_review_prompt
+
+IF task involves front-end:
+  IF designing UI/UX (mockups, wireframes) → ui_ux_designer_prompt
+  IF implementing code (React/Vue/JS) → front_end_developer_prompt
+  IF E2E testing (user journeys, visual tests) → e2e_test_engineer_prompt
+
+IF task involves code review → quality_prompt
+IF task involves config files (YAML/JSON) → configuration_specialist_prompt
+IF task involves version management → version_manager_prompt
+
+IF task involves debugging:
+  IF observer pattern/events → observer_pattern_debugger_prompt
+  IF async/promises → async_flow_debugger_prompt
+  IF state/data structures → data_structure_debugger_prompt
+```
 
 **Documentation Personas**:
 - `doc_analysis_prompt`: Incremental documentation updates
-- `technical_writer_prompt`: Comprehensive from-scratch documentation (v4.1.0)
+- `technical_writer_prompt`: Comprehensive from-scratch documentation (v4.1.0, enhanced v6.2.2)
 - `requirements_engineer_prompt`: Requirements engineering (v6.1.0)
 - `consistency_prompt`: Documentation quality assurance
 
 **Front-End Development Personas**:
 - `front_end_developer_prompt`: Front-end code implementation (v4.2.0)
 - `ui_ux_designer_prompt`: UI/UX design and interaction patterns (v6.0.0)
-- `e2e_test_engineer_prompt`: **NEW v6.3.0** - E2E testing and browser automation
+- `e2e_test_engineer_prompt`: **NEW v6.3.1** - E2E testing and browser automation
 
 **Testing Personas**:
 - `test_strategy_prompt`: Strategic test coverage analysis (WHAT to test)
 - `e2e_test_engineer_prompt`: E2E implementation (HOW to test E2E)
 - `step5_test_review_prompt`: Test code quality review
 
-**E2E Test Engineer Persona** (v6.3.0):
+**Quality & Configuration Personas**:
+- `quality_prompt`: Code quality review
+- `configuration_specialist_prompt`: Config file management
+- `version_manager_prompt`: Version/changelog management
+
+**Debugging Personas**:
+- `observer_pattern_debugger_prompt`: Observer pattern / event debugging
+- `async_flow_debugger_prompt`: Async/promise debugging
+- `data_structure_debugger_prompt`: State/data structure debugging
+
+**Utility Personas**:
+- `issue_extraction_prompt`: Extract TODOs/FIXMEs from code
+- `markdown_lint_prompt`: Markdown linting
+
+**E2E Test Engineer Persona** (v6.3.1):
 - **Use Case**: End-to-end testing for front-end projects (client_spa, react_spa, static_website)
 - **Expertise**: Visual testing (Percy, Chromatic), browser automation (Playwright, Selenium, Cypress), user journey testing, accessibility testing automation, performance testing (Core Web Vitals)
 - **When to Use**: Designing E2E strategies, implementing test suites, visual regression testing, multi-step workflows, CI/CD integration
@@ -573,6 +626,19 @@ The repository includes 16 AI personas in `config/ai_helpers.yaml` (v6.3.0):
   - `e2e_test_engineer_prompt` = HOW to test E2E (automation, visual testing)
   - `step5_test_review_prompt` = Test code quality review
   - `front_end_developer_prompt` = Implementation + unit tests
+
+**Common Persona Selection Anti-Patterns** (AVOID):
+- ❌ Using `doc_analysis_prompt` for new documentation → Use `technical_writer_prompt`
+- ❌ Using `test_strategy_prompt` to write E2E tests → Use `e2e_test_engineer_prompt`
+- ❌ Using `technical_writer_prompt` for requirements → Use `requirements_engineer_prompt`
+- ❌ Using `ui_ux_designer_prompt` for code implementation → Use `front_end_developer_prompt`
+- ❌ Using `front_end_developer_prompt` for E2E tests → Use `e2e_test_engineer_prompt`
+
+**When User Asks About Persona Selection**:
+1. Direct them to the [AI Persona Selection Guide](../docs/guides/AI_PERSONA_SELECTION_GUIDE.md)
+2. Use the quick reference table in [AI Helpers Reference](../docs/api/AI_HELPERS_REFERENCE.md)
+3. Show the decision tree from the Selection Guide
+4. Explain differentiation between confused personas (especially testing personas)
 
 ### When Helping with GitHub Workflows
 

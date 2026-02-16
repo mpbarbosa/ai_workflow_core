@@ -1,32 +1,47 @@
 # AI Helpers Reference
 
-**Version**: 6.2.2  
-**Last Updated**: 2026-02-12  
+**Version**: 6.3.1  
+**Last Updated**: 2026-02-16  
 **Schema File**: `config/ai_helpers.yaml`
 
 > **Purpose**: Complete reference for the `ai_helpers.yaml` configuration file. This document explains the AI persona system, YAML anchor patterns for token efficiency, language-specific standards injection, and prompt builder integration patterns.
+
+> **📘 New to Persona Selection?** See the **[AI Persona Selection Guide](../guides/AI_PERSONA_SELECTION_GUIDE.md)** for decision trees, use cases, and recommendations. For a quick cheat sheet, see the **[Persona Quick Reference Card](../reference/PERSONA_QUICK_REFERENCE.md)**.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Persona Selection Quick Reference](#persona-selection-quick-reference)
 - [File Structure](#file-structure)
 - [Token Efficiency System](#token-efficiency-system)
 - [YAML Anchor Pattern](#yaml-anchor-pattern)
 - [AI Persona Definitions](#ai-persona-definitions)
-  - [doc_analysis_prompt](#doc_analysis_prompt)
-  - [consistency_prompt](#consistency_prompt)
-  - [technical_writer_prompt](#technical_writer_prompt)
-  - [requirements_engineer_prompt](#requirements_engineer_prompt) (NEW v6.1.0)
-  - [test_strategy_prompt](#test_strategy_prompt)
-  - [quality_prompt](#quality_prompt)
-  - [issue_extraction_prompt](#issue_extraction_prompt)
-  - [markdown_lint_prompt](#markdown_lint_prompt)
-  - [version_manager_prompt](#version_manager_prompt)
-  - [front_end_developer_prompt](#front_end_developer_prompt) (NEW v5.0.0)
-  - [ui_ux_designer_prompt](#ui_ux_designer_prompt) (NEW v6.0.1)
-  - [configuration_specialist_prompt](#configuration_specialist_prompt)
+  - [Documentation Personas](#documentation-personas)
+    - [doc_analysis_prompt](#doc_analysis_prompt)
+    - [technical_writer_prompt](#technical_writer_prompt)
+    - [requirements_engineer_prompt](#requirements_engineer_prompt) (v6.1.0)
+    - [consistency_prompt](#consistency_prompt)
+  - [Testing Personas](#testing-personas)
+    - [test_strategy_prompt](#test_strategy_prompt)
+    - [e2e_test_engineer_prompt](#e2e_test_engineer_prompt) (NEW v6.3.1)
+    - [step5_test_review_prompt](#step5_test_review_prompt)
+  - [Front-End Development Personas](#front-end-development-personas)
+    - [ui_ux_designer_prompt](#ui_ux_designer_prompt) (v6.0.1)
+    - [front_end_developer_prompt](#front_end_developer_prompt) (v5.0.0)
+  - [Quality & Review Personas](#quality--review-personas)
+    - [quality_prompt](#quality_prompt)
+  - [Configuration Personas](#configuration-personas)
+    - [configuration_specialist_prompt](#configuration_specialist_prompt)
+    - [version_manager_prompt](#version_manager_prompt)
+  - [Debugging Personas](#debugging-personas)
+    - [observer_pattern_debugger_prompt](#observer_pattern_debugger_prompt)
+    - [async_flow_debugger_prompt](#async_flow_debugger_prompt)
+    - [data_structure_debugger_prompt](#data_structure_debugger_prompt)
+  - [Utility Personas](#utility-personas)
+    - [issue_extraction_prompt](#issue_extraction_prompt)
+    - [markdown_lint_prompt](#markdown_lint_prompt)
 - [Language-Specific Standards](#language-specific-standards)
 - [Version History](#version-history)
 - [Integration Patterns](#integration-patterns)
@@ -39,7 +54,7 @@
 The `ai_helpers.yaml` file defines **AI persona templates** used by workflow automation systems. Each persona represents a specialized AI role (documentation specialist, test engineer, code reviewer, etc.) with specific expertise, behavioral guidelines, and task templates.
 
 **Key Features:**
-- **12 core AI personas** for different workflow stages (9 general + 3 specialized)
+- **16 AI personas** across 6 categories (Documentation, Testing, Front-End, Quality, Configuration, Debugging, Utility)
 - **Token efficiency optimization** (~1,400-1,500 tokens saved per workflow)
 - **YAML anchors** for DRY principle and maintainability
 - **Language-specific injection** for polyglot support (8 languages)
@@ -51,6 +66,53 @@ The `ai_helpers.yaml` file defines **AI persona templates** used by workflow aut
 - Documentation generation and consistency checking
 - Test strategy and quality analysis
 - Version management with semantic versioning
+
+---
+
+## Persona Selection Quick Reference
+
+**Need help choosing the right persona?** Use this quick reference table or see the full **[AI Persona Selection Guide](../guides/AI_PERSONA_SELECTION_GUIDE.md)** for decision trees and detailed recommendations.
+
+### Quick Lookup by Task Type
+
+| Your Task | Recommended Persona | Key Differentiator |
+|-----------|-------------------|-------------------|
+| **Documentation** |
+| Update docs for code changes | `doc_analysis_prompt` | Incremental, change-driven |
+| Create docs from scratch | `technical_writer_prompt` | Comprehensive, necessity-first |
+| Define requirements | `requirements_engineer_prompt` | Pre-implementation, WHAT to build |
+| Audit doc quality | `consistency_prompt` | Quality assurance |
+| **Testing** |
+| Identify test gaps (WHAT) | `test_strategy_prompt` | Coverage analysis, strategy |
+| Implement E2E tests (HOW) | `e2e_test_engineer_prompt` | Browser automation, visual tests |
+| Review test code quality | `step5_test_review_prompt` | Test quality evaluation |
+| **Front-End** |
+| Design UI/UX | `ui_ux_designer_prompt` | Wireframes, mockups, research |
+| Implement front-end code | `front_end_developer_prompt` | React/Vue/JS implementation |
+| Test user journeys | `e2e_test_engineer_prompt` | Playwright/Cypress tests |
+| **Quality & Configuration** |
+| Code quality review | `quality_prompt` | Security, performance, best practices |
+| Config file management | `configuration_specialist_prompt` | YAML/JSON schema design |
+| Version management | `version_manager_prompt` | SemVer, changelogs |
+| **Debugging** |
+| Observer/event issues | `observer_pattern_debugger_prompt` | Event listeners, pub/sub |
+| Async/promise issues | `async_flow_debugger_prompt` | Race conditions, async/await |
+| State/data issues | `data_structure_debugger_prompt` | State management, data flow |
+| **Utilities** |
+| Extract TODOs/FIXMEs | `issue_extraction_prompt` | Code scanning |
+| Lint markdown | `markdown_lint_prompt` | Markdown quality |
+
+### Common Confusions Clarified
+
+| Often Confused | Actual Difference |
+|----------------|-------------------|
+| `test_strategy_prompt` vs `e2e_test_engineer_prompt` | **Strategy** (WHAT to test) vs **Implementation** (HOW to test E2E) |
+| `doc_analysis_prompt` vs `technical_writer_prompt` | **Incremental updates** vs **From scratch/comprehensive** |
+| `requirements_engineer_prompt` vs `technical_writer_prompt` | **Pre-code** (defines requirements) vs **Post-code** (documents implementation) |
+| `ui_ux_designer_prompt` vs `front_end_developer_prompt` | **Design** (mockups, UX) vs **Implementation** (code, components) |
+| `quality_prompt` vs `step5_test_review_prompt` | **Code review** vs **Test code review** |
+
+**📘 Full Guide**: For decision trees, detailed use cases, anti-patterns, and FAQs, see the **[AI Persona Selection Guide](../guides/AI_PERSONA_SELECTION_GUIDE.md)**.
 
 ---
 

@@ -14,11 +14,13 @@
 
 ## What's Included
 
-- **Configuration Templates** - Workflow config files
+- **Configuration Templates** - Workflow config files with metrics tracking support
+- **AI Persona System** - 16 AI personas with selection guide and decision trees
 - **GitHub Integration** - Actions workflows, Copilot instructions
 - **Utility Scripts** - Cleanup, validation scripts
 - **Directory Structure** - Standard artifact organization
 - **Documentation** - Architecture, guides, contributing
+- **Metrics Schema** - Track persona usage, doc generation, E2E test coverage
 
 ## Quick Start
 
@@ -147,11 +149,16 @@ cp .workflow_core/config/.workflow-config.yaml.template .workflow-config.yaml
 - **[AI_WORKFLOW_DIRECTORY.md](docs/AI_WORKFLOW_DIRECTORY.md)** - Artifact directory structure  
 
 ### API References
-- **[CONFIG_REFERENCE.md](docs/api/CONFIG_REFERENCE.md)** - Complete `.workflow-config.yaml` field reference
-- **[PLACEHOLDER_REFERENCE.md](docs/api/PLACEHOLDER_REFERENCE.md)** - Placeholder patterns and substitution guide
+- **[CONFIG_REFERENCE.md](docs/api/CONFIG_REFERENCE.md)** - Complete `.workflow-config.yaml` field reference (v1.2.0, includes metrics)
+- **[PLACEHOLDER_REFERENCE.md](docs/api/PLACEHOLDER_REFERENCE.md)** - Placeholder patterns and substitution guide (v1.1.0, includes metrics)
 - **[PROJECT_KINDS_SCHEMA.md](docs/api/PROJECT_KINDS_SCHEMA.md)** - Project kinds schema v1.2.0 reference
-- **[AI_HELPERS_REFERENCE.md](docs/api/AI_HELPERS_REFERENCE.md)** - AI persona definitions and token efficiency system
+- **[AI_HELPERS_REFERENCE.md](docs/api/AI_HELPERS_REFERENCE.md)** - AI persona definitions and token efficiency system (v6.3.1)
 - **[AI_PROMPTS_REFERENCE.md](docs/api/AI_PROMPTS_REFERENCE.md)** - Project-specific AI prompt templates
+- **[Metrics Schema](config/metrics_schema.yaml)** ⭐ NEW (v1.0.0) - Metrics tracking schema (persona usage, doc generation, E2E coverage)
+
+### 🎯 AI Persona Guides ⭐ NEW
+- **[AI Persona Selection Guide](docs/guides/AI_PERSONA_SELECTION_GUIDE.md)** - Complete guide with decision trees for choosing the right AI persona
+- **[Persona Quick Reference Card](docs/reference/PERSONA_QUICK_REFERENCE.md)** - One-page cheat sheet for rapid persona lookup
 
 ### User Guides
 - **[QUICK_START.md](docs/guides/QUICK_START.md)** - 5-minute setup guide

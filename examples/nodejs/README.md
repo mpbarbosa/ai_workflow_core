@@ -114,7 +114,88 @@ structure:
     - tests
   docs_dirs:
     - docs
+
+# Metrics tracking (optional, v1.1.0+)
+metrics:
+  enabled: true
+  tracking:
+    persona_usage: true
+    documentation_generation: true
+    e2e_test_coverage: true  # Track E2E test growth
+    workflow_metrics: true
+  output:
+    directory: ".ai_workflow/metrics"
+    format: "jsonl"
+  retention:
+    keep_days: 90
+    auto_archive: true
 ```
+
+## Metrics Tracking (Optional, v1.1.0+)
+
+ai_workflow_core v1.1.0+ includes comprehensive metrics tracking for AI persona usage and workflow effectiveness.
+
+### Enabling Metrics
+
+In `.workflow-config.yaml`:
+
+```yaml
+metrics:
+  enabled: true  # Master toggle
+  tracking:
+    persona_usage: true              # Track which personas are used
+    documentation_generation: true   # Track doc generation outcomes
+    e2e_test_coverage: true         # Track E2E test suite growth
+    workflow_metrics: true           # Track workflow duration/success
+```
+
+### Metrics Categories
+
+1. **Persona Usage** (`.ai_workflow/metrics/persona_usage.jsonl`)
+   - Which AI personas are used (e.g., `e2e_test_engineer_prompt`, `technical_writer_prompt`)
+   - When and why they're selected
+   - Effectiveness ratings
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","persona":"front_end_developer_prompt","task":"IMPLEMENT_COMPONENT","effectiveness":"high"}`
+
+2. **Documentation Generation** (`.ai_workflow/metrics/documentation_generation.jsonl`)
+   - Files created/updated/skipped
+   - Necessity-first evaluation outcomes (PASS/FAIL)
+   - Directory structure checks
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","necessity_evaluation":"PASS","files_created":1,"files_updated":2}`
+
+3. **E2E Test Coverage** (`.ai_workflow/metrics/e2e_test_coverage.jsonl`)
+   - Test suite growth (visual tests, user journeys, accessibility)
+   - Browser coverage (Chrome, Firefox, Safari)
+   - Flaky test rate monitoring
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","test_count":45,"visual_tests":12,"browsers":["chrome","firefox"],"flaky_rate":0.02}`
+
+4. **Workflow Metrics** (`.ai_workflow/metrics/workflow_metrics.jsonl`)
+   - Overall workflow duration
+   - Steps executed
+   - Success/failure rates
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","duration_seconds":180,"steps":7,"status":"success"}`
+
+### Viewing Metrics
+
+```bash
+# View persona usage
+cat .ai_workflow/metrics/persona_usage.jsonl | jq '.'
+
+# View E2E test coverage trend
+cat .ai_workflow/metrics/e2e_test_coverage.jsonl | jq '{timestamp, test_count, flaky_rate}'
+
+# Count workflow successes
+grep '"status":"success"' .ai_workflow/metrics/workflow_metrics.jsonl | wc -l
+
+# Analyze persona effectiveness
+jq 'select(.effectiveness=="high") | .persona' .ai_workflow/metrics/persona_usage.jsonl | sort | uniq -c
+```
+
+### Learn More
+
+- **[Metrics Schema](../../config/metrics_schema.yaml)** - Complete field definitions
+- **[AI Persona Selection Guide](../../docs/guides/AI_PERSONA_SELECTION_GUIDE.md)** - Choose the right persona
+- **[Persona Quick Reference](../../docs/reference/PERSONA_QUICK_REFERENCE.md)** - One-page cheat sheet
 
 ### 5. Install Dependencies
 

@@ -1,7 +1,7 @@
 # Placeholder Reference Guide
 
-**Version**: 1.0.0  
-**Last Updated**: 2026-02-01  
+**Version**: 1.1.0  
+**Last Updated**: 2026-02-16  
 **Format**: `{{PLACEHOLDER_NAME}}`
 
 > **Purpose**: Complete reference for all placeholder patterns used in ai_workflow_core templates. This guide explains what each placeholder means, valid values, examples, and substitution patterns.
@@ -523,6 +523,131 @@ mkdir -p "${ARTIFACT_DIR}/logs"
 
 ---
 
+### Metrics Configuration (v1.0.0+)
+
+#### `{{METRICS_ENABLED}}`
+
+**Description**: Master switch to enable/disable metrics tracking  
+**Type**: Boolean (as string)  
+**Required**: No (defaults to `false`)  
+**Used In**: `.workflow-config.yaml`
+
+**Valid Values**:
+- `true` - Enable all metrics tracking
+- `false` - Disable all metrics tracking
+
+**Example**:
+```yaml
+metrics:
+  enabled: true  # Enable metrics
+```
+
+---
+
+#### `{{METRICS_PERSONA_ENABLED}}`
+
+**Description**: Enable persona usage tracking  
+**Type**: Boolean (as string)  
+**Required**: No (defaults to `false`)  
+**Used In**: `.workflow-config.yaml`
+
+**Valid Values**:
+- `true` - Track persona selection and usage
+- `false` - Skip persona tracking
+
+**Example**:
+```yaml
+metrics:
+  persona_usage:
+    enabled: true  # Track which personas are used
+```
+
+**Tracks**:
+- Which persona was selected per step
+- Selection reasoning
+- Execution duration
+- Token usage (optional)
+
+---
+
+#### `{{METRICS_DOC_ENABLED}}`
+
+**Description**: Enable documentation generation tracking  
+**Type**: Boolean (as string)  
+**Required**: No (defaults to `false`)  
+**Used In**: `.workflow-config.yaml`
+
+**Valid Values**:
+- `true` - Track doc generation patterns
+- `false` - Skip doc generation tracking
+
+**Example**:
+```yaml
+metrics:
+  doc_generation:
+    enabled: true  # Track documentation effectiveness
+```
+
+**Tracks**:
+- Necessity-first evaluation outcomes (technical_writer v6.2.2+)
+- Files created vs updated vs skipped
+- Directory structure awareness results
+- Line counts added/modified
+
+---
+
+#### `{{METRICS_E2E_ENABLED}}`
+
+**Description**: Enable E2E test coverage tracking  
+**Type**: Boolean (as string)  
+**Required**: No (defaults to `false`)  
+**Used In**: `.workflow-config.yaml`
+
+**Valid Values**:
+- `true` - Track E2E test metrics
+- `false` - Skip E2E tracking
+
+**Example**:
+```yaml
+metrics:
+  e2e_coverage:
+    enabled: true  # Track E2E test improvements
+```
+
+**Tracks**:
+- Test suite size (total tests, user journeys, visual tests)
+- Browser coverage
+- Test execution results
+- Coverage quality metrics
+
+---
+
+#### `{{METRICS_WORKFLOW_ENABLED}}`
+
+**Description**: Enable general workflow metrics tracking  
+**Type**: Boolean (as string)  
+**Required**: No (defaults to `false`)  
+**Used In**: `.workflow-config.yaml`
+
+**Valid Values**:
+- `true` - Track workflow execution metrics
+- `false` - Skip workflow tracking
+
+**Example**:
+```yaml
+metrics:
+  workflow_metrics:
+    enabled: true  # Track workflow performance
+```
+
+**Tracks**:
+- Total workflow duration
+- Steps executed
+- Personas used
+- Success/failure status
+
+---
+
 ## Placeholder Substitution
 
 ### Manual Substitution
@@ -752,5 +877,5 @@ yq '.tech_stack.primary_language' .workflow-config.yaml
 
 ---
 
-**Last Updated**: 2026-02-01  
-**Document Version**: 1.0.0
+**Last Updated**: 2026-02-16  
+**Document Version**: 1.1.0

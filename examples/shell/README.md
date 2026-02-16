@@ -182,7 +182,79 @@ structure:
     - tests
   docs_dirs:
     - docs
+
+# Metrics tracking (optional, v1.1.0+)
+metrics:
+  enabled: true
+  tracking:
+    persona_usage: true
+    documentation_generation: true
+    e2e_test_coverage: false  # Not applicable for shell scripts
+    workflow_metrics: true
+  output:
+    directory: ".ai_workflow/metrics"
+    format: "jsonl"
+  retention:
+    keep_days: 90
+    auto_archive: true
 ```
+
+## Metrics Tracking (Optional, v1.1.0+)
+
+ai_workflow_core v1.1.0+ includes comprehensive metrics tracking for AI persona usage and workflow effectiveness.
+
+### Enabling Metrics
+
+In `.workflow-config.yaml`:
+
+```yaml
+metrics:
+  enabled: true  # Master toggle
+  tracking:
+    persona_usage: true              # Track which personas are used
+    documentation_generation: true   # Track doc generation outcomes
+    e2e_test_coverage: false        # Not applicable for shell projects
+    workflow_metrics: true           # Track workflow duration/success
+```
+
+### Metrics Categories
+
+1. **Persona Usage** (`.ai_workflow/metrics/persona_usage.jsonl`)
+   - Which AI personas are used
+   - When and why they're selected
+   - Effectiveness ratings
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","persona":"technical_writer_prompt","task":"UPDATE_README","effectiveness":"high"}`
+
+2. **Documentation Generation** (`.ai_workflow/metrics/documentation_generation.jsonl`)
+   - Files created/updated/skipped
+   - Necessity-first evaluation outcomes (PASS/FAIL)
+   - Directory structure checks
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","necessity_evaluation":"PASS","files_created":1,"files_updated":2}`
+
+3. **Workflow Metrics** (`.ai_workflow/metrics/workflow_metrics.jsonl`)
+   - Overall workflow duration
+   - Steps executed
+   - Success/failure rates
+   - Example: `{"timestamp":"2026-02-16T02:30:00Z","duration_seconds":120,"steps":5,"status":"success"}`
+
+### Viewing Metrics
+
+```bash
+# View persona usage
+cat .ai_workflow/metrics/persona_usage.jsonl | jq '.'
+
+# View recent documentation changes
+tail -n 10 .ai_workflow/metrics/documentation_generation.jsonl | jq '.'
+
+# Count workflow successes
+grep '"status":"success"' .ai_workflow/metrics/workflow_metrics.jsonl | wc -l
+```
+
+### Learn More
+
+- **[Metrics Schema](../../config/metrics_schema.yaml)** - Complete field definitions
+- **[AI Persona Selection Guide](../../docs/guides/AI_PERSONA_SELECTION_GUIDE.md)** - Choose the right persona
+- **[Persona Quick Reference](../../docs/reference/PERSONA_QUICK_REFERENCE.md)** - One-page cheat sheet
 
 ## Testing
 

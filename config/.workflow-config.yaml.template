@@ -269,6 +269,69 @@ workflow:
       ai_persona: git_workflow_specialist
       
 # ============================================================================
+# METRICS TRACKING CONFIGURATION (v1.0.0+)
+# ============================================================================
+# Enable tracking of workflow metrics including:
+# - AI persona usage patterns
+# - Documentation generation effectiveness (necessity-first evaluation)
+# - E2E test coverage improvements
+# - General workflow performance
+#
+# Metrics are stored in JSONL format (JSON Lines) in .ai_workflow/metrics/
+# See config/metrics_schema.yaml for complete field definitions
+#
+metrics:
+  enabled: {{METRICS_ENABLED}}  # true/false - Enable metrics tracking
+  
+  # Metrics output directory
+  output_dir: "{{ARTIFACT_DIR}}/metrics"  # Default: .ai_workflow/metrics
+  
+  # Persona usage tracking
+  persona_usage:
+    enabled: {{METRICS_PERSONA_ENABLED}}  # true/false
+    output_file: "persona_usage.jsonl"
+    track_reasoning: true  # Include selection reasoning
+    track_duration: true   # Include execution time
+    track_tokens: false    # Include token usage (if available)
+  
+  # Documentation generation tracking
+  doc_generation:
+    enabled: {{METRICS_DOC_ENABLED}}  # true/false
+    output_file: "doc_generation.jsonl"
+    track_necessity_evaluation: true  # Track technical_writer necessity-first eval
+    track_directory_checks: true      # Track directory structure awareness
+    track_line_counts: true           # Track lines added/modified
+  
+  # E2E test coverage tracking
+  e2e_coverage:
+    enabled: {{METRICS_E2E_ENABLED}}  # true/false
+    output_file: "e2e_coverage.jsonl"
+    track_test_counts: true           # Track test suite size
+    track_browser_coverage: true      # Track cross-browser coverage
+    track_execution_metrics: true     # Track test results
+    track_coverage_quality: true      # Track coverage quality metrics
+  
+  # General workflow metrics
+  workflow_metrics:
+    enabled: {{METRICS_WORKFLOW_ENABLED}}  # true/false
+    output_file: "workflow_metrics.jsonl"
+    track_duration: true              # Track total workflow duration
+    track_steps_executed: true        # Track which steps ran
+    track_personas_used: true         # Track personas invoked
+  
+  # Metrics retention policy
+  retention:
+    keep_days: 90  # Keep metrics for 90 days
+    auto_archive: true  # Archive old metrics to .ai_workflow/metrics/archive/
+    
+  # Reporting
+  reports:
+    enabled: true  # Enable metrics reporting
+    frequency: "weekly"  # daily, weekly, monthly
+    format: "markdown"   # markdown, json, csv
+    output_dir: "{{ARTIFACT_DIR}}/metrics/reports"
+
+# ============================================================================
 # STEP NAMING REFERENCE (Migration from v3.x)
 # ============================================================================
 # Old Number → New Name Mapping:

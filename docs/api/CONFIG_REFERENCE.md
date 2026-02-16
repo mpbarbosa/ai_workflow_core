@@ -1,7 +1,7 @@
 # Configuration Reference
 
-**Version**: 1.1.0  
-**Last Updated**: 2026-02-10  
+**Version**: 1.2.0  
+**Last Updated**: 2026-02-16  
 **Status**: Complete Reference
 
 > **Purpose**: Complete reference documentation for `.workflow-config.yaml` configuration file. This document describes every field, its purpose, valid values, and examples.
@@ -20,6 +20,7 @@
   - [configuration](#configuration-section)
   - [submodule](#submodule-section)
   - [quality](#quality-section)
+  - [metrics](#metrics-section) (NEW v1.0.0)
 - [Complete Examples](#complete-examples)
 - [Validation Rules](#validation-rules)
 
@@ -56,6 +57,7 @@ workflow:          # Workflow preferences (optional)
 configuration:     # Configuration-specific settings (optional, for config libraries)
 submodule:         # Git submodule settings (optional)
 quality:           # Quality standards (optional)
+metrics:           # Metrics tracking (optional, NEW v1.0.0)
 ```
 
 ---
@@ -611,6 +613,284 @@ quality:
     placeholder_consistency: true
     example_validation: true
     backward_compatibility: true
+```
+
+---
+
+### `metrics` Section (v1.0.0+)
+
+**Purpose**: Configure metrics tracking for workflow automation, persona usage, and E2E test coverage.
+
+**Optional**: Yes (defaults to disabled)
+
+**Schema Reference**: See `config/metrics_schema.yaml` for complete field definitions
+
+#### Overview
+
+The `metrics` section enables tracking of:
+- **Persona Usage**: Which AI personas are used, when, and why
+- **Documentation Generation**: Necessity-first evaluation outcomes and effectiveness
+- **E2E Test Coverage**: Test suite growth and quality improvements with e2e_test_engineer_prompt
+- **General Workflow**: Overall workflow performance metrics
+
+Metrics are stored in JSONL format (JSON Lines) at `.ai_workflow/metrics/` by default.
+
+#### Fields
+
+##### `metrics.enabled`
+
+**Type**: `boolean`  
+**Required**: No  
+**Default**: `false`
+
+Master switch to enable/disable all metrics tracking.
+
+**Example**:
+```yaml
+metrics:
+  enabled: true  # Enable metrics tracking
+```
+
+---
+
+##### `metrics.output_dir`
+
+**Type**: `string`  
+**Required**: No  
+**Default**: `".ai_workflow/metrics"`
+
+Directory where metrics files are stored (relative to project root).
+
+**Example**:
+```yaml
+metrics:
+  output_dir: ".ai_workflow/metrics"
+```
+
+---
+
+##### `metrics.persona_usage`
+
+**Type**: `object`  
+**Required**: No
+
+Configure persona usage tracking.
+
+**Fields**:
+- `enabled`: `boolean` - Enable persona tracking
+- `output_file`: `string` - Output filename (default: `persona_usage.jsonl`)
+- `track_reasoning`: `boolean` - Include selection reasoning
+- `track_duration`: `boolean` - Include execution time
+- `track_tokens`: `boolean` - Include token usage (if available)
+
+**Example**:
+```yaml
+metrics:
+  persona_usage:
+    enabled: true
+    output_file: "persona_usage.jsonl"
+    track_reasoning: true
+    track_duration: true
+    track_tokens: false
+```
+
+**Tracks**:
+- Which persona was selected per workflow step
+- Why the persona was selected (reasoning)
+- Task description and context
+- Success/failure status
+- Execution duration and token usage
+
+---
+
+##### `metrics.doc_generation`
+
+**Type**: `object`  
+**Required**: No
+
+Configure documentation generation tracking.
+
+**Fields**:
+- `enabled`: `boolean` - Enable doc generation tracking
+- `output_file`: `string` - Output filename (default: `doc_generation.jsonl`)
+- `track_necessity_evaluation`: `boolean` - Track necessity-first eval (technical_writer v6.2.2+)
+- `track_directory_checks`: `boolean` - Track directory structure awareness
+- `track_line_counts`: `boolean` - Track lines added/modified
+
+**Example**:
+```yaml
+metrics:
+  doc_generation:
+    enabled: true
+    output_file: "doc_generation.jsonl"
+    track_necessity_evaluation: true
+    track_directory_checks: true
+    track_line_counts: true
+```
+
+**Tracks**:
+- Necessity-first evaluation outcomes (PASS/FAIL/N/A)
+- Which necessity criteria were met
+- Files created vs updated vs skipped
+- Directory duplicate prevention
+- Lines added/modified counts
+
+---
+
+##### `metrics.e2e_coverage`
+
+**Type**: `object`  
+**Required**: No
+
+Configure E2E test coverage tracking.
+
+**Fields**:
+- `enabled`: `boolean` - Enable E2E coverage tracking
+- `output_file`: `string` - Output filename (default: `e2e_coverage.jsonl`)
+- `track_test_counts`: `boolean` - Track test suite size
+- `track_browser_coverage`: `boolean` - Track cross-browser coverage
+- `track_execution_metrics`: `boolean` - Track test results
+- `track_coverage_quality`: `boolean` - Track coverage quality metrics
+
+**Example**:
+```yaml
+metrics:
+  e2e_coverage:
+    enabled: true
+    output_file: "e2e_coverage.jsonl"
+    track_test_counts: true
+    track_browser_coverage: true
+    track_execution_metrics: true
+    track_coverage_quality: true
+```
+
+**Tracks**:
+- Test counts (total, user journeys, visual tests, accessibility tests)
+- Browser coverage (Chrome, Firefox, Safari, Edge, mobile)
+- Test execution metrics (passed, failed, skipped, flaky)
+- Coverage quality (pages covered, critical paths, Core Web Vitals, accessibility score)
+- Changes detected (new tests, removed tests, fixed flaky tests)
+
+---
+
+##### `metrics.workflow_metrics`
+
+**Type**: `object`  
+**Required**: No
+
+Configure general workflow metrics tracking.
+
+**Fields**:
+- `enabled`: `boolean` - Enable workflow metrics tracking
+- `output_file`: `string` - Output filename (default: `workflow_metrics.jsonl`)
+- `track_duration`: `boolean` - Track total workflow duration
+- `track_steps_executed`: `boolean` - Track which steps ran
+- `track_personas_used`: `boolean` - Track personas invoked
+
+**Example**:
+```yaml
+metrics:
+  workflow_metrics:
+    enabled: true
+    output_file: "workflow_metrics.jsonl"
+    track_duration: true
+    track_steps_executed: true
+    track_personas_used: true
+```
+
+---
+
+##### `metrics.retention`
+
+**Type**: `object`  
+**Required**: No
+
+Configure metrics retention policy.
+
+**Fields**:
+- `keep_days`: `integer` - Number of days to keep metrics (default: `90`)
+- `auto_archive`: `boolean` - Automatically archive old metrics
+
+**Example**:
+```yaml
+metrics:
+  retention:
+    keep_days: 90
+    auto_archive: true
+```
+
+---
+
+##### `metrics.reports`
+
+**Type**: `object`  
+**Required**: No
+
+Configure metrics reporting.
+
+**Fields**:
+- `enabled`: `boolean` - Enable metrics reporting
+- `frequency`: `string` - Report frequency (`daily`, `weekly`, `monthly`)
+- `format`: `string` - Report format (`markdown`, `json`, `csv`)
+- `output_dir`: `string` - Reports output directory
+
+**Example**:
+```yaml
+metrics:
+  reports:
+    enabled: true
+    frequency: "weekly"
+    format: "markdown"
+    output_dir: ".ai_workflow/metrics/reports"
+```
+
+---
+
+#### Complete Metrics Example
+
+```yaml
+metrics:
+  enabled: true
+  output_dir: ".ai_workflow/metrics"
+  
+  persona_usage:
+    enabled: true
+    output_file: "persona_usage.jsonl"
+    track_reasoning: true
+    track_duration: true
+    track_tokens: false
+  
+  doc_generation:
+    enabled: true
+    output_file: "doc_generation.jsonl"
+    track_necessity_evaluation: true
+    track_directory_checks: true
+    track_line_counts: true
+  
+  e2e_coverage:
+    enabled: true
+    output_file: "e2e_coverage.jsonl"
+    track_test_counts: true
+    track_browser_coverage: true
+    track_execution_metrics: true
+    track_coverage_quality: true
+  
+  workflow_metrics:
+    enabled: true
+    output_file: "workflow_metrics.jsonl"
+    track_duration: true
+    track_steps_executed: true
+    track_personas_used: true
+  
+  retention:
+    keep_days: 90
+    auto_archive: true
+  
+  reports:
+    enabled: true
+    frequency: "weekly"
+    format: "markdown"
+    output_dir: ".ai_workflow/metrics/reports"
 ```
 
 ---
